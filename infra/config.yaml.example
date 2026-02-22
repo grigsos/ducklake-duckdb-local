@@ -1,0 +1,21 @@
+# DuckDB-based DuckLake Configuration
+# This file contains all configuration constants for the DuckDB-based DuckLake project
+# AWS credentials (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY) should be set as environment variables
+
+# AWS Configuration
+aws:
+  region: "eu-west-1"
+  s3_bucket: "your-project-duckdb-bucket"  # Change this to your bucket name
+  s3_bucket_prefix: "duckdb"  # Prefix/folder within the bucket for DuckDB data
+
+# Project Configuration
+project:
+  environment: "development"  # Change this to your environment (development, staging, production)
+  identifier_prefix: "your-project"  # Change this to your project identifier
+  name: "DuckDB DuckLake"
+
+# DuckDB Configuration
+duckdb:
+  catalog_file: "metadata.ducklake"  # Local DuckDB file for catalog metadata
+  db_file: "ducklake.db"  # Local DuckDB file for stateful connections (set to null for in-memory)
+  override_data_path: false  # Set to true to override existing DATA_PATH in catalog
